@@ -1,17 +1,25 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!-- Upstream* properties are rewritten by eng/update-upstream.py when upstream publishes a stable release. -->
   <PropertyGroup>
-    <PackageId>LeXtudio.Fonts.OpenMono</PackageId>
+    <UpstreamRepository>anomalyco/openmono</UpstreamRepository>
+    <UpstreamVersion>1.001</UpstreamVersion>
+    <UpstreamSha256>9432b508cb1e7a839262616e6967c58cdafcf18d1ef6dba46d11ac3695637477</UpstreamSha256>
+    <UpstreamAsset>OpenMono-{version}.zip</UpstreamAsset>
     <Version>1.1.0</Version>
-    <Description>OpenMono 1.001 (Regular, Bold, Italic, BoldItalic; Normal width), copied to data/fonts/OpenMono for LibreWPF ApplicationFonts.</Description>
+    <PackageId>LeXtudio.Fonts.OpenMono</PackageId>
+    <AssemblyName>$(PackageId)</AssemblyName>
+    <Description>OpenMono $(UpstreamVersion) (Regular, Bold, Italic, BoldItalic; Normal width), copied to data/fonts/OpenMono for LibreWPF ApplicationFonts.</Description>
+    <_Archive>OpenMono-$(UpstreamVersion).zip</_Archive>
+    <_Root>OpenMono-$(UpstreamVersion)</_Root>
   </PropertyGroup>
   <ItemGroup>
-    <UpstreamArchive Include="OpenMono-1.001.zip"
-                     Url="https://github.com/anomalyco/openmono/releases/download/v1.001/OpenMono-1.001.zip"
-                     Sha256="9432b508cb1e7a839262616e6967c58cdafcf18d1ef6dba46d11ac3695637477" />
-    <FontPick Include="Regular" Archive="OpenMono-1.001.zip" Path="OpenMono-1.001/ttf/OpenMono-Regular.ttf" />
-    <FontPick Include="Bold" Archive="OpenMono-1.001.zip" Path="OpenMono-1.001/ttf/OpenMono-Bold.ttf" />
-    <FontPick Include="Italic" Archive="OpenMono-1.001.zip" Path="OpenMono-1.001/ttf/OpenMono-Italic.ttf" />
-    <FontPick Include="BoldItalic" Archive="OpenMono-1.001.zip" Path="OpenMono-1.001/ttf/OpenMono-BoldItalic.ttf" />
-    <FontPick Include="licence" Archive="OpenMono-1.001.zip" Path="OpenMono-1.001/OFL.txt" />
+    <UpstreamArchive Include="$(_Archive)"
+                     Url="https://github.com/$(UpstreamRepository)/releases/download/v$(UpstreamVersion)/$(_Archive)"
+                     Sha256="$(UpstreamSha256)" />
+    <FontPick Include="Regular" Archive="$(_Archive)" Path="$(_Root)/ttf/OpenMono-Regular.ttf" />
+    <FontPick Include="Bold" Archive="$(_Archive)" Path="$(_Root)/ttf/OpenMono-Bold.ttf" />
+    <FontPick Include="Italic" Archive="$(_Archive)" Path="$(_Root)/ttf/OpenMono-Italic.ttf" />
+    <FontPick Include="BoldItalic" Archive="$(_Archive)" Path="$(_Root)/ttf/OpenMono-BoldItalic.ttf" />
+    <FontPick Include="licence" Archive="$(_Archive)" Path="$(_Root)/OFL.txt" />
   </ItemGroup>
 </Project>

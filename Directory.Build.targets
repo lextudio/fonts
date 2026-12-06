@@ -41,10 +41,13 @@
            DestinationFolder="$(_FontWorkDirectory)%(UpstreamArchive.Identity)/"
            SkipUnchangedFiles="true" />
 
+    <!-- Batch per pick so a pick that matches nothing (a file renamed upstream) fails the build. -->
     <ItemGroup>
-      <_FontPicked Include="$(_FontWorkDirectory)%(FontPick.Archive)/%(FontPick.Path)" Dest="%(FontPick.Dest)" />
+      <_FontPicked Include="$(_FontWorkDirectory)%(FontPick.Archive)/%(FontPick.Path)" Dest="%(FontPick.Dest)" Pick="%(FontPick.Identity)" />
+      <_FontPickHit Include="@(_FontPicked->'%(Pick)')" />
+      <_FontPickMissed Include="@(FontPick)" Exclude="@(_FontPickHit)" />
     </ItemGroup>
-    <Error Condition="'@(FontPick)' != '' and '@(_FontPicked)' == ''" Text="No file in the upstream archives matches the FontPick items." />
+    <Error Condition="'@(_FontPickMissed)' != ''" Text="FontPick item(s) matched no file in the upstream archive: @(_FontPickMissed->'%(Identity) (%(Path))', ', ')" />
     <Copy SourceFiles="@(_FontPicked)"
           DestinationFiles="@(_FontPicked->'$(_FontStageDirectory)%(Dest)%(RecursiveDir)%(Filename)%(Extension)')" />
     <Copy SourceFiles="@(UpstreamFile->'$(FontDownloadDirectory)%(Identity)')"

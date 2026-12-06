@@ -1,9 +1,9 @@
 # LeXtudio font packages
 
-Content-only NuGet packages that put unmodified font files next to an application, under
-`data/fonts/<Family>/` in the build and publish output. They carry no assembly and no dependency, so
-they work with any font stack that loads fonts from a directory (for LibreWPF,
-`ApplicationFonts.AddDirectory("data/fonts")`).
+NuGet packages that put unmodified font files next to an application, under `data/fonts/<Family>/` in the
+build and publish output, plus a small accessor assembly that loads them as ProGPU `TtfFont` faces. Any
+font stack that reads a directory can use the files directly (for LibreWPF,
+`ApplicationFonts.AddDirectory("data/fonts")`); ProGPU code can use the accessors.
 
 | Package | Family | Upstream version | Files |
 |---|---|---|---|
@@ -13,9 +13,25 @@ they work with any font stack that loads fonts from a directory (for LibreWPF,
 
 ## Using them
 
+The packages and their ProGPU.Text dependency are on the lextudio GitHub Packages feed
+(`https://nuget.pkg.github.com/lextudio/index.json`).
+
 ```xml
 <PackageReference Include="LeXtudio.Fonts.OpenMono" Version="1.1.0" />
 ```
+
+```csharp
+using LeXtudio.Fonts;
+
+OpenMonoFontFamily.RegisterFonts();                        // "OpenMono", four faces, read on first use
+MapleMonoCNFontFamily.RegisterFonts(isFallback: true);     // CJK fallback behind it
+TtfFont bold = OpenMonoFontFamily.GetFont(700);
+```
+
+Each family class (`OpenMonoFontFamily`, `OpenMonoNerdFontFamily`, `MapleMonoCNFontFamily`) has
+`FamilyName`, `Regular`, `Bold`, `Italic`, `BoldItalic`, `GetFont(weight, slant)`, `RegisterFonts(manager,
+isFallback)`, and `Directory` (default `data/fonts/<Family>` under `AppContext.BaseDirectory`; set it before
+the first face loads if the files live elsewhere).
 
 MSBuild properties (set them in the consuming project):
 
@@ -25,8 +41,8 @@ MSBuild properties (set them in the consuming project):
 
 ## Sources and licences
 
-The fonts are not stored in this repository. Each project file pins the upstream release archive (or
-single file) by URL and SHA-256; `Directory.Build.targets` downloads it into `artifacts/downloads/`,
+The fonts are not stored in this repository. Each project file pins the upstream release
+(`UpstreamRepository`, `UpstreamVersion`, `UpstreamAsset`) and the archive's SHA-256 (`UpstreamSha256`); `Directory.Build.targets` downloads it into `artifacts/downloads/`,
 rejects it if the hash differs, and stages only the listed files, byte for byte, into the package.
 
 All fonts are licensed under the SIL Open Font License 1.1. Every licence file ships beside the fonts
@@ -44,13 +60,33 @@ in the package and in the output, and must be kept with them.
   `a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2` (they record the notice sources, not a claim that those
   commits built Maple 7.9). No Korean glyphs.
 
-To move to a new upstream release, change the URL and SHA-256 in the project file, bump `Version`,
-and check the staged file list that `dotnet pack` prints.
+The daily workflow moves these pins (see Publishing). By hand: run
+`GITHUB_TOKEN=$(gh auth token) python3 eng/update-upstream.py update`, or edit `UpstreamVersion`,
+`UpstreamSha256` and `Version` in the project file, and check the staged file list that `dotnet pack` prints.
 
-## Versioning and publishing
+## Versioning
 
-Package version = upstream version as `major.minor.revision` (OpenMono 1.001 → 1.1.x, Maple 7.9 →
-7.9.x); bump the last part for packaging-only changes. Each package is versioned on its own.
+Package version = upstream version (at least two parts) + a packaging revision: OpenMono 1.001 → 1.1.x,
+Maple 7.9 → 7.9.x. A new upstream release resets the revision to 0; a new ProGPU.Text alone increments it.
+Each package is versioned on its own.
 
-`.github/workflows/publish.yml` packs every package and pushes it to the lextudio GitHub Packages
-feed on a manual run or a `v*` tag; versions already on the feed are skipped.
+## Publishing
+
+`.github/workflows/publish.yml` runs daily (and on demand):
+
+1. `eng/update-upstream.py update` moves each package to the newest stable upstream release (a non-draft,
+   non-prerelease `v<number>` tag; the SHA-256 is GitHub's asset digest) and all of them to the newest
+   ProGPU.Text on the lextudio feed, then commits that bump to `main` as `github-actions[bot]`.
+2. `dotnet pack` downloads and verifies the fonts and builds the packages.
+3. Each package version without a GitHub release is pushed to the lextudio feed and released as
+   `<Family>-v<Version>` with the `.nupkg` attached.
+
+A push to `main` that touches the packages runs steps 2 and 3 only.
+
+The workflow's `GITHUB_TOKEN` must be able to read the ProGPU packages it restores. Once, in each of
+ProGPU.Text, ProGPU.Backend, ProGPU.Text.Shaping, ProGPU.Vector and ProGPU.WinRT on
+<https://github.com/orgs/lextudio/packages>: Package settings → Manage Actions access → add
+`lextudio/fonts` (Read).
+
+Locally, pass the feed credential in the environment:
+`export NuGetPackageSourceCredentials_lextudio="Username=gh;Password=$(gh auth token)"`.

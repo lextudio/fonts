@@ -1,24 +1,38 @@
 <Project>
-  <!-- Content-only font packages: no assembly, no dependencies. -->
+  <!--
+    Each package carries the font files (copied to data/fonts/<Family> by its buildTransitive targets) and a
+    small accessor assembly that loads them as ProGPU TtfFont faces.
+  -->
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
-    <IncludeBuildOutput>false</IncludeBuildOutput>
-    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
-    <NoWarn>$(NoWarn);NU5128;NU5100;CS2008</NoWarn>
-    <EnableDefaultItems>false</EnableDefaultItems>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <!-- Latest ProGPU.Text on the lextudio GitHub Packages feed; rewritten by eng/update-upstream.py. -->
+    <ProGpuTextVersion>0.1.0-preview.69.95.1</ProGpuTextVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsTrimmable>true</IsTrimmable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <!-- NU5104: these stable packages depend on the ProGPU.Text preview, the only kind ProGPU publishes. -->
+    <NoWarn>$(NoWarn);NU5104</NoWarn>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <Authors>LeXtudio</Authors>
     <PackageLicenseExpression>OFL-1.1</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageProjectUrl>https://github.com/lextudio/fonts</PackageProjectUrl>
     <RepositoryUrl>https://github.com/lextudio/fonts</RepositoryUrl>
     <PackageTags>font;monospace;librewpf;progpu</PackageTags>
+    <RootNamespace>LeXtudio.Fonts</RootNamespace>
     <PackageOutputPath>$(MSBuildThisFileDirectory)artifacts/packages</PackageOutputPath>
     <!-- Family directory name under data/fonts in the consumer's output. -->
     <FontFamilyDirectory>$(MSBuildProjectName)</FontFamilyDirectory>
     <!-- Upstream archives are cached here (shared by all packages) and extracted per project. -->
     <FontDownloadDirectory>$(MSBuildThisFileDirectory)artifacts/downloads/</FontDownloadDirectory>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ProGPU.Text" Version="$(ProGpuTextVersion)" />
+    <Compile Include="*.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)src/Shared/*.cs" Link="Shared/%(Filename)%(Extension)" />
+  </ItemGroup>
   <ItemGroup>
     <None Include="buildTransitive/*.targets" Pack="true" PackagePath="buildTransitive/" />
     <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/" />
