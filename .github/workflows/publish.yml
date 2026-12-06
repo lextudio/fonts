@@ -35,9 +35,9 @@ jobs:
       # Read access to ProGPU.* on the lextudio feed; see "Publishing" in README.md.
       NuGetPackageSourceCredentials_lextudio: Username=gh;Password=${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -62,7 +62,7 @@ jobs:
           # A push made with GITHUB_TOKEN does not start this workflow again.
           git push origin HEAD:main
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: artifacts/downloads
           key: font-downloads-${{ hashFiles('src/**/*.csproj') }}
