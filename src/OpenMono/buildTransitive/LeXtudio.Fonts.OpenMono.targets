@@ -1,0 +1,19 @@
+<Project>
+  <!--
+    Copies the OpenMono font files to $(OutDir)$(LeXtudioFontsDirectory)/OpenMono (default data/fonts/OpenMono).
+    Set LeXtudioFontsCopyToOutput=false to copy them yourself; the source directory is
+    $(LeXtudioFonts_OpenMono_Directory).
+  -->
+  <PropertyGroup>
+    <LeXtudioFontsDirectory Condition="'$(LeXtudioFontsDirectory)' == ''">data/fonts</LeXtudioFontsDirectory>
+    <LeXtudioFontsCopyToOutput Condition="'$(LeXtudioFontsCopyToOutput)' == ''">true</LeXtudioFontsCopyToOutput>
+    <LeXtudioFonts_OpenMono_Directory>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../fonts/OpenMono/'))</LeXtudioFonts_OpenMono_Directory>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(LeXtudioFontsCopyToOutput)' == 'true'">
+    <None Include="$(LeXtudioFonts_OpenMono_Directory)**"
+          Link="$(LeXtudioFontsDirectory)/OpenMono/%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest"
+          Visible="false" />
+  </ItemGroup>
+</Project>

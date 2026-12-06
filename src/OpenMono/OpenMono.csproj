@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>LeXtudio.Fonts.OpenMono</PackageId>
+    <Version>1.1.0</Version>
+    <Description>OpenMono 1.001 (Regular, Bold, Italic, BoldItalic; Normal width), copied to data/fonts/OpenMono for LibreWPF ApplicationFonts.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <UpstreamArchive Include="OpenMono-1.001.zip"
+                     Url="https://github.com/anomalyco/openmono/releases/download/v1.001/OpenMono-1.001.zip"
+                     Sha256="9432b508cb1e7a839262616e6967c58cdafcf18d1ef6dba46d11ac3695637477" />
+    <FontPick Include="Regular" Archive="OpenMono-1.001.zip" Path="OpenMono-1.001/ttf/OpenMono-Regular.ttf" />
+    <FontPick Include="Bold" Archive="OpenMono-1.001.zip" Path="OpenMono-1.001/ttf/OpenMono-Bold.ttf" />
+    <FontPick Include="Italic" Archive="OpenMono-1.001.zip" Path="OpenMono-1.001/ttf/OpenMono-Italic.ttf" />
+    <FontPick Include="BoldItalic" Archive="OpenMono-1.001.zip" Path="OpenMono-1.001/ttf/OpenMono-BoldItalic.ttf" />
+    <FontPick Include="licence" Archive="OpenMono-1.001.zip" Path="OpenMono-1.001/OFL.txt" />
+  </ItemGroup>
+</Project>

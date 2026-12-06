@@ -1,0 +1,26 @@
+<Project>
+  <!-- Content-only font packages: no assembly, no dependencies. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoWarn>$(NoWarn);NU5128;NU5100;CS2008</NoWarn>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Authors>LeXtudio</Authors>
+    <PackageLicenseExpression>OFL-1.1</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/lextudio/fonts</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/lextudio/fonts</RepositoryUrl>
+    <PackageTags>font;monospace;librewpf;progpu</PackageTags>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)artifacts/packages</PackageOutputPath>
+    <!-- Family directory name under data/fonts in the consumer's output. -->
+    <FontFamilyDirectory>$(MSBuildProjectName)</FontFamilyDirectory>
+    <!-- Upstream archives are cached here (shared by all packages) and extracted per project. -->
+    <FontDownloadDirectory>$(MSBuildThisFileDirectory)artifacts/downloads/</FontDownloadDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="buildTransitive/*.targets" Pack="true" PackagePath="buildTransitive/" />
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

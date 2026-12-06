@@ -1,0 +1,19 @@
+<Project>
+  <!--
+    Copies the MapleMonoCN font files to $(OutDir)$(LeXtudioFontsDirectory)/MapleMonoCN (default data/fonts/MapleMonoCN).
+    Set LeXtudioFontsCopyToOutput=false to copy them yourself; the source directory is
+    $(LeXtudioFonts_MapleMonoCN_Directory).
+  -->
+  <PropertyGroup>
+    <LeXtudioFontsDirectory Condition="'$(LeXtudioFontsDirectory)' == ''">data/fonts</LeXtudioFontsDirectory>
+    <LeXtudioFontsCopyToOutput Condition="'$(LeXtudioFontsCopyToOutput)' == ''">true</LeXtudioFontsCopyToOutput>
+    <LeXtudioFonts_MapleMonoCN_Directory>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../fonts/MapleMonoCN/'))</LeXtudioFonts_MapleMonoCN_Directory>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(LeXtudioFontsCopyToOutput)' == 'true'">
+    <None Include="$(LeXtudioFonts_MapleMonoCN_Directory)**"
+          Link="$(LeXtudioFontsDirectory)/MapleMonoCN/%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest"
+          Visible="false" />
+  </ItemGroup>
+</Project>

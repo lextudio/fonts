@@ -1,0 +1,60 @@
+<Project>
+  <!--
+    Fetches each package's fonts from the upstream release instead of keeping them in git.
+
+    A project declares:
+      UpstreamArchive  Include=<file name>  Url, Sha256        a release archive, verified before use
+      UpstreamFile     Include=<file name>  Url, Sha256        a single file, verified, staged as-is
+      FontPick         Include=<any id>     Archive, Path[, Dest]
+                       a file to take from an extracted archive: Path is relative to the archive root and may be a glob;
+                       Dest is a folder under the package's family directory (default: the root). A `**` in
+                       Path keeps its subfolders.
+
+    Every download is checked against its pinned SHA-256; a mismatch fails the build.
+  -->
+  <PropertyGroup>
+    <_FontWorkDirectory>$(BaseIntermediateOutputPath)upstream/</_FontWorkDirectory>
+    <_FontStageDirectory>$(BaseIntermediateOutputPath)fonts/</_FontStageDirectory>
+  </PropertyGroup>
+
+  <Target Name="FetchUpstreamFonts" BeforeTargets="Build;_GetPackageFiles">
+    <ItemGroup>
+      <_FontDownload Include="@(UpstreamArchive);@(UpstreamFile)" />
+    </ItemGroup>
+    <Error Condition="'@(_FontDownload)' == ''" Text="$(MSBuildProjectName) declares no UpstreamArchive or UpstreamFile." />
+
+    <!-- Download only what is missing; the hash check below runs on cached files too. -->
+    <DownloadFile Condition="!Exists('$(FontDownloadDirectory)%(_FontDownload.Identity)')"
+                  SourceUrl="%(_FontDownload.Url)"
+                  DestinationFolder="$(FontDownloadDirectory)"
+                  DestinationFileName="%(_FontDownload.Identity)"
+                  Retries="3" />
+    <GetFileHash Files="@(_FontDownload->'$(FontDownloadDirectory)%(Identity)')" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_FontDownloadHashed" />
+    </GetFileHash>
+    <Error Condition="'%(_FontDownloadHashed.FileHash)' != '' and '$([System.String]::Copy(%(_FontDownloadHashed.FileHash)).ToLowerInvariant())' != '$([System.String]::Copy(%(_FontDownloadHashed.Sha256)).ToLowerInvariant())'"
+           Text="SHA-256 mismatch for %(_FontDownloadHashed.Url): expected %(_FontDownloadHashed.Sha256), got %(_FontDownloadHashed.FileHash). Delete %(_FontDownloadHashed.Identity) and check the upstream release." />
+
+    <RemoveDir Directories="$(_FontStageDirectory)" />
+    <Unzip Condition="'@(UpstreamArchive)' != ''"
+           SourceFiles="@(UpstreamArchive->'$(FontDownloadDirectory)%(Identity)')"
+           DestinationFolder="$(_FontWorkDirectory)%(UpstreamArchive.Identity)/"
+           SkipUnchangedFiles="true" />
+
+    <ItemGroup>
+      <_FontPicked Include="$(_FontWorkDirectory)%(FontPick.Archive)/%(FontPick.Path)" Dest="%(FontPick.Dest)" />
+    </ItemGroup>
+    <Error Condition="'@(FontPick)' != '' and '@(_FontPicked)' == ''" Text="No file in the upstream archives matches the FontPick items." />
+    <Copy SourceFiles="@(_FontPicked)"
+          DestinationFiles="@(_FontPicked->'$(_FontStageDirectory)%(Dest)%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(UpstreamFile->'$(FontDownloadDirectory)%(Identity)')"
+          DestinationFolder="$(_FontStageDirectory)" />
+
+    <ItemGroup>
+      <_FontStaged Include="$(_FontStageDirectory)**" />
+      <None Include="@(_FontStaged)" Pack="true"
+            PackagePath="fonts/$(FontFamilyDirectory)/%(RecursiveDir)%(Filename)%(Extension)" />
+    </ItemGroup>
+    <Message Importance="high" Text="$(MSBuildProjectName): staged @(_FontStaged->Count()) file(s) from upstream" />
+  </Target>
+</Project>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>LeXtudio.Fonts.MapleMonoCN</PackageId>
+    <Version>7.9.0</Version>
+    <Description>Maple Mono CN 7.9 (unhinted, non-Nerd; Regular, Bold, Italic, BoldItalic), the CJK fallback for OpenMono, copied to data/fonts/MapleMonoCN.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Upstream publishes this hash as MapleMono-CN-unhinted.sha256 next to the archive. -->
+    <UpstreamArchive Include="MapleMono-CN-unhinted-7.9.zip"
+                     Url="https://github.com/subframe7536/maple-font/releases/download/v7.9/MapleMono-CN-unhinted.zip"
+                     Sha256="d41cb72721e99cfe4fbd1a7b0f182a013457de46aa612018f924dd024699d3b9" />
+    <FontPick Include="Regular" Archive="MapleMono-CN-unhinted-7.9.zip" Path="MapleMono-CN-Regular.ttf" />
+    <FontPick Include="Bold" Archive="MapleMono-CN-unhinted-7.9.zip" Path="MapleMono-CN-Bold.ttf" />
+    <FontPick Include="Italic" Archive="MapleMono-CN-unhinted-7.9.zip" Path="MapleMono-CN-Italic.ttf" />
+    <FontPick Include="BoldItalic" Archive="MapleMono-CN-unhinted-7.9.zip" Path="MapleMono-CN-BoldItalic.ttf" />
+    <FontPick Include="licence" Archive="MapleMono-CN-unhinted-7.9.zip" Path="LICENSE.txt" />
+    <!-- The CJK glyphs come from Resource Han Rounded, itself derived from Source Han Sans. -->
+    <UpstreamFile Include="ResourceHanRounded-LICENSE.md"
+                  Url="https://raw.githubusercontent.com/CyanoHao/Resource-Han-Rounded/be90fee7a031c1297da5a260ccfb91756088d51c/LICENSE.md"
+                  Sha256="826ce32afdadc640a6210231598e3428deb784ccd2cb484064d79a0ea1dd7968" />
+    <UpstreamFile Include="SourceHanSans-LICENSE.txt"
+                  Url="https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/LICENSE.txt"
+                  Sha256="fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2" />
+  </ItemGroup>
+</Project>

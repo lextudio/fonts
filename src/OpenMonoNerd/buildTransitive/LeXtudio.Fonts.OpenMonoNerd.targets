@@ -1,0 +1,19 @@
+<Project>
+  <!--
+    Copies the OpenMonoNerd font files to $(OutDir)$(LeXtudioFontsDirectory)/OpenMonoNerd (default data/fonts/OpenMonoNerd).
+    Set LeXtudioFontsCopyToOutput=false to copy them yourself; the source directory is
+    $(LeXtudioFonts_OpenMonoNerd_Directory).
+  -->
+  <PropertyGroup>
+    <LeXtudioFontsDirectory Condition="'$(LeXtudioFontsDirectory)' == ''">data/fonts</LeXtudioFontsDirectory>
+    <LeXtudioFontsCopyToOutput Condition="'$(LeXtudioFontsCopyToOutput)' == ''">true</LeXtudioFontsCopyToOutput>
+    <LeXtudioFonts_OpenMonoNerd_Directory>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../fonts/OpenMonoNerd/'))</LeXtudioFonts_OpenMonoNerd_Directory>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(LeXtudioFontsCopyToOutput)' == 'true'">
+    <None Include="$(LeXtudioFonts_OpenMonoNerd_Directory)**"
+          Link="$(LeXtudioFontsDirectory)/OpenMonoNerd/%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest"
+          Visible="false" />
+  </ItemGroup>
+</Project>
