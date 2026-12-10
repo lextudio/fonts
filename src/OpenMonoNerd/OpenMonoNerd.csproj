@@ -5,7 +5,7 @@
     <UpstreamVersion>1.001</UpstreamVersion>
     <UpstreamSha256>1ce41fc09ec180244ecc1c15d01da2b755fe49128c47964b8a23e7631dc0e667</UpstreamSha256>
     <UpstreamAsset>OpenMonoNerd-{version}.zip</UpstreamAsset>
-    <Version>1.1.3</Version>
+    <Version>1.1.4</Version>
     <PackageId>LeXtudio.Fonts.OpenMonoNerd</PackageId>
     <AssemblyName>$(PackageId)</AssemblyName>
     <Description>OpenMono Nerd $(UpstreamVersion) (Regular, Bold, Italic, BoldItalic) with the Nerd Fonts icon-set licences, copied to data/fonts/OpenMonoNerd.</Description>
