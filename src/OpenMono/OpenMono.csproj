@@ -5,7 +5,7 @@
     <UpstreamVersion>1.002</UpstreamVersion>
     <UpstreamSha256>2b07d38113893d8cac6398ab05d27f360ab505d0a413eb1834df0da3ded1613b</UpstreamSha256>
     <UpstreamAsset>OpenMono-{version}.zip</UpstreamAsset>
-    <Version>1.2.2</Version>
+    <Version>1.2.3</Version>
     <PackageId>LeXtudio.Fonts.OpenMono</PackageId>
     <AssemblyName>$(PackageId)</AssemblyName>
     <Description>OpenMono $(UpstreamVersion) (Regular, Bold, Italic, BoldItalic; Normal width), copied to data/fonts/OpenMono for LibreWPF ApplicationFonts.</Description>
