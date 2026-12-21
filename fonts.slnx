@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="src/OpenMono/OpenMono.csproj" />
   <Project Path="src/OpenMonoNerd/OpenMonoNerd.csproj" />
+  <Project Path="src/Inter/Inter.csproj" />
   <Project Path="src/MapleMonoCN/MapleMonoCN.csproj" />
 </Solution>

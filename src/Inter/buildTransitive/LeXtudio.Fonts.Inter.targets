@@ -1,0 +1,19 @@
+<Project>
+  <!--
+    Copies the Inter font files to $(OutDir)$(LeXtudioFontsDirectory)/Inter (default data/fonts/Inter).
+    Set LeXtudioFontsCopyToOutput=false to copy them yourself; the source directory is
+    $(LeXtudioFonts_Inter_Directory).
+  -->
+  <PropertyGroup>
+    <LeXtudioFontsDirectory Condition="'$(LeXtudioFontsDirectory)' == ''">data/fonts</LeXtudioFontsDirectory>
+    <LeXtudioFontsCopyToOutput Condition="'$(LeXtudioFontsCopyToOutput)' == ''">true</LeXtudioFontsCopyToOutput>
+    <LeXtudioFonts_Inter_Directory>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../fonts/Inter/'))</LeXtudioFonts_Inter_Directory>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(LeXtudioFontsCopyToOutput)' == 'true'">
+    <None Include="$(LeXtudioFonts_Inter_Directory)**"
+          Link="$(LeXtudioFontsDirectory)/Inter/%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest"
+          Visible="false" />
+  </ItemGroup>
+</Project>

@@ -10,6 +10,7 @@ font stack that reads a directory can use the files directly (for OpenAvalon WPF
 | `LeXtudio.Fonts.OpenMono` | `OpenMono` | 1.001 | Regular, Bold, Italic, BoldItalic (Normal width) |
 | `LeXtudio.Fonts.OpenMonoNerd` | `OpenMono Nerd` | 1.001 | Regular, Bold, Italic, BoldItalic |
 | `LeXtudio.Fonts.MapleMonoCN` | `Maple Mono CN` | 7.9 | Regular, Bold, Italic, BoldItalic |
+| `LeXtudio.Fonts.Inter` | `Inter` | 4.1 | Regular, Bold, Italic, BoldItalic (static faces) |
 
 ## Using them
 
@@ -28,7 +29,7 @@ MapleMonoCNFontFamily.RegisterFonts(isFallback: true);     // CJK fallback behin
 TtfFont bold = OpenMonoFontFamily.GetFont(700);
 ```
 
-Each family class (`OpenMonoFontFamily`, `OpenMonoNerdFontFamily`, `MapleMonoCNFontFamily`) has
+Each family class (`OpenMonoFontFamily`, `OpenMonoNerdFontFamily`, `MapleMonoCNFontFamily`, `InterFontFamily`) has
 `FamilyName`, `Regular`, `Bold`, `Italic`, `BoldItalic`, `GetFont(weight, slant)`, `RegisterFonts(manager,
 isFallback)`, and `Directory` (default `data/fonts/<Family>` under `AppContext.BaseDirectory`; set it before
 the first face loads if the files live elsewhere).
@@ -59,6 +60,8 @@ in the package and in the output, and must be kept with them.
   are added from Resource Han Rounded `be90fee7a031c1297da5a260ccfb91756088d51c` and Source Han Sans
   `a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2` (they record the notice sources, not a claim that those
   commits built Maple 7.9). No Korean glyphs.
+- Inter: `Inter-4.1.zip` from <https://github.com/rsms/inter/releases/tag/v4.1>. Only the four static TrueType faces in
+  `extras/ttf/` are taken; the variable fonts and the other weights are left out.
 
 The daily workflow moves these pins (see Publishing). By hand: run
 `GITHUB_TOKEN=$(gh auth token) python3 eng/update-upstream.py update`, or edit `UpstreamVersion`,
@@ -67,7 +70,7 @@ The daily workflow moves these pins (see Publishing). By hand: run
 ## Versioning
 
 Package version = upstream version (at least two parts) + a packaging revision: OpenMono 1.001 → 1.1.x,
-Maple 7.9 → 7.9.x. A new upstream release resets the revision to 0; a new OpenAvalon.Runtime alone increments it.
+Maple 7.9 → 7.9.x, Inter 4.1 → 4.1.x. A new upstream release resets the revision to 0; a new OpenAvalon.Runtime alone increments it.
 Each package is versioned on its own.
 
 ## Publishing

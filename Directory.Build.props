@@ -18,6 +18,9 @@
     <Authors>LeXtudio</Authors>
     <PackageLicenseExpression>OFL-1.1</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>company_logo_512.png</PackageIcon>
+    <PackageReleaseNotes>https://github.com/lextudio/fonts/releases</PackageReleaseNotes>
+    <Copyright>Fonts: copyright their authors, see the license files in the package. Packaging: Copyright (c) 2026 LeXtudio Inc.</Copyright>
     <PackageProjectUrl>https://github.com/lextudio/fonts</PackageProjectUrl>
     <RepositoryUrl>https://github.com/lextudio/fonts</RepositoryUrl>
     <PackageTags>font;monospace;openavalon;progpu</PackageTags>
@@ -36,5 +39,6 @@
   <ItemGroup>
     <None Include="buildTransitive/*.targets" Pack="true" PackagePath="buildTransitive/" />
     <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/" />
+    <None Include="$(MSBuildThisFileDirectory)images/company_logo_512.png" Pack="true" PackagePath="/" />
   </ItemGroup>
 </Project>

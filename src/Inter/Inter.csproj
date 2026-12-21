@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Upstream* properties are rewritten by eng/update-upstream.py when upstream publishes a stable release. -->
+  <PropertyGroup>
+    <UpstreamRepository>rsms/inter</UpstreamRepository>
+    <UpstreamVersion>4.1</UpstreamVersion>
+    <UpstreamSha256>9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e</UpstreamSha256>
+    <UpstreamAsset>Inter-{version}.zip</UpstreamAsset>
+    <Version>4.1.0</Version>
+    <PackageId>LeXtudio.Fonts.Inter</PackageId>
+    <AssemblyName>$(PackageId)</AssemblyName>
+    <Description>Inter $(UpstreamVersion) (Regular, Bold, Italic, BoldItalic), a user interface font, copied to data/fonts/Inter for OpenAvalon ApplicationFonts.</Description>
+    <PackageTags>font;sans-serif;ui;inter;openavalon;progpu</PackageTags>
+    <_Archive>Inter-$(UpstreamVersion).zip</_Archive>
+  </PropertyGroup>
+  <ItemGroup>
+    <UpstreamArchive Include="$(_Archive)"
+                     Url="https://github.com/$(UpstreamRepository)/releases/download/v$(UpstreamVersion)/$(_Archive)"
+                     Sha256="$(UpstreamSha256)" />
+    <FontPick Include="Regular" Archive="$(_Archive)" Path="extras/ttf/Inter-Regular.ttf" />
+    <FontPick Include="Bold" Archive="$(_Archive)" Path="extras/ttf/Inter-Bold.ttf" />
+    <FontPick Include="Italic" Archive="$(_Archive)" Path="extras/ttf/Inter-Italic.ttf" />
+    <FontPick Include="BoldItalic" Archive="$(_Archive)" Path="extras/ttf/Inter-BoldItalic.ttf" />
+    <FontPick Include="licence" Archive="$(_Archive)" Path="LICENSE.txt" />
+  </ItemGroup>
+</Project>
