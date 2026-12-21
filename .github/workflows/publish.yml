@@ -1,6 +1,6 @@
 name: Publish font packages
 
-# Daily: move the pins to the latest stable upstream fonts and the latest ProGPU.Text on the lextudio feed,
+# Daily: move the pins to the latest stable upstream fonts and the latest OpenAvalon.Runtime on the lextudio feed,
 # commit that bump to main, then pack. Every package version that has no GitHub release yet is pushed to
 # the lextudio GitHub Packages feed and gets a release (tag <Family>-v<Version>) with the .nupkg attached.
 # A push to main that changes the packages publishes them the same way, without the upstream check.
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      # Read access to ProGPU.* on the lextudio feed; see "Publishing" in README.md.
+      # Read access to OpenAvalon.* on the lextudio feed; see "Publishing" in README.md.
       NuGetPackageSourceCredentials_lextudio: Username=gh;Password=${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v7
@@ -54,7 +54,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           {
-            echo 'Follow upstream fonts and ProGPU.Text'
+            echo 'Follow upstream fonts and OpenAvalon.Runtime'
             echo
             cat "${RUNNER_TEMP}/changes.txt"
           } > "${RUNNER_TEMP}/message.txt"

@@ -1,8 +1,8 @@
 # LeXtudio font packages
 
 NuGet packages that put unmodified font files next to an application, under `data/fonts/<Family>/` in the
-build and publish output, plus a small accessor assembly that loads them as ProGPU `TtfFont` faces. Any
-font stack that reads a directory can use the files directly (for LibreWPF,
+build and publish output, plus a small accessor assembly that loads them as ProGPU `TtfFont` faces (`ProGPU.Text`, shipped in `OpenAvalon.Runtime`). Any
+font stack that reads a directory can use the files directly (for OpenAvalon WPF,
 `ApplicationFonts.AddDirectory("data/fonts")`); ProGPU code can use the accessors.
 
 | Package | Family | Upstream version | Files |
@@ -13,11 +13,11 @@ font stack that reads a directory can use the files directly (for LibreWPF,
 
 ## Using them
 
-The packages and their ProGPU.Text dependency are on the lextudio GitHub Packages feed
+The packages and their OpenAvalon.Runtime dependency are on the lextudio GitHub Packages feed
 (`https://nuget.pkg.github.com/lextudio/index.json`).
 
 ```xml
-<PackageReference Include="LeXtudio.Fonts.OpenMono" Version="1.1.0" />
+<PackageReference Include="LeXtudio.Fonts.OpenMono" Version="1.2.6" />
 ```
 
 ```csharp
@@ -67,7 +67,7 @@ The daily workflow moves these pins (see Publishing). By hand: run
 ## Versioning
 
 Package version = upstream version (at least two parts) + a packaging revision: OpenMono 1.001 → 1.1.x,
-Maple 7.9 → 7.9.x. A new upstream release resets the revision to 0; a new ProGPU.Text alone increments it.
+Maple 7.9 → 7.9.x. A new upstream release resets the revision to 0; a new OpenAvalon.Runtime alone increments it.
 Each package is versioned on its own.
 
 ## Publishing
@@ -76,15 +76,15 @@ Each package is versioned on its own.
 
 1. `eng/update-upstream.py update` moves each package to the newest stable upstream release (a non-draft,
    non-prerelease `v<number>` tag; the SHA-256 is GitHub's asset digest) and all of them to the newest
-   ProGPU.Text on the lextudio feed, then commits that bump to `main` as `github-actions[bot]`.
+   OpenAvalon.Runtime on the lextudio feed, then commits that bump to `main` as `github-actions[bot]`.
 2. `dotnet pack` downloads and verifies the fonts and builds the packages.
 3. Each package version without a GitHub release is pushed to the lextudio feed and released as
    `<Family>-v<Version>` with the `.nupkg` attached.
 
 A push to `main` that touches the packages runs steps 2 and 3 only.
 
-The workflow's `GITHUB_TOKEN` must be able to read the ProGPU packages it restores. Once, in each of
-ProGPU.Text, ProGPU.Backend, ProGPU.Text.Shaping, ProGPU.Vector and ProGPU.WinRT on
+The workflow's `GITHUB_TOKEN` must be able to read the OpenAvalon package it restores. Once, in
+OpenAvalon.Runtime on
 <https://github.com/orgs/lextudio/packages>: Package settings → Manage Actions access → add
 `lextudio/fonts` (Read).
 

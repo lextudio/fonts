@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Keep the font packages on the latest stable upstream fonts and the latest ProGPU.Text.
+"""Keep the font packages on the latest stable upstream fonts and the latest OpenAvalon.Runtime.
 
   update-upstream.py update          rewrite the pins in place; prints what changed
   update-upstream.py notes <csproj>  release notes for that package's current version
   update-upstream.py info <csproj>   "<PackageId> <Version>" of that package
 
-Pins live in MSBuild properties: Upstream* and Version in each src/<Family>/<Family>.csproj, ProGpuTextVersion
+Pins live in MSBuild properties: Upstream* and Version in each src/<Family>/<Family>.csproj, OpenAvalonRuntimeVersion
 in Directory.Build.props. Package version = upstream version (normalized, at least two parts) plus a packaging
-revision: a new upstream release resets the revision to 0, a ProGPU.Text update alone increments it.
+revision: a new upstream release resets the revision to 0, an OpenAvalon.Runtime update alone increments it.
 
 A stable upstream release is a non-draft, non-prerelease GitHub release whose tag is v<number>[.<number>...].
 GITHUB_TOKEN (or GH_TOKEN) is used for the GitHub API and the lextudio NuGet feed.
@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROPS = ROOT / "Directory.Build.props"
-FEED_INDEX = "https://nuget.pkg.github.com/lextudio/download/progpu.text/index.json"
+FEED_INDEX = "https://nuget.pkg.github.com/lextudio/download/openavalon.runtime/index.json"
 STABLE_TAG = re.compile(r"^v(\d+(?:\.\d+)*)$")
 
 
@@ -132,13 +132,13 @@ def update() -> int:
     changes: list[str] = []
 
     props = PROPS.read_text()
-    pinned_progpu = read_property(props, "ProGpuTextVersion")
+    pinned_progpu = read_property(props, "OpenAvalonRuntimeVersion")
     versions = get_json(FEED_INDEX, nuget=True)["versions"]
     latest_progpu = max(versions, key=nuget_key)
     progpu_changed = nuget_key(latest_progpu) > nuget_key(pinned_progpu)
     if progpu_changed:
-        PROPS.write_text(write_property(props, "ProGpuTextVersion", latest_progpu))
-        changes.append(f"ProGPU.Text {pinned_progpu} -> {latest_progpu}")
+        PROPS.write_text(write_property(props, "OpenAvalonRuntimeVersion", latest_progpu))
+        changes.append(f"OpenAvalon.Runtime {pinned_progpu} -> {latest_progpu}")
 
     for path in projects():
         text = path.read_text()
@@ -157,7 +157,7 @@ def update() -> int:
         elif progpu_changed:
             base, _, revision = version.rpartition(".")
             new_version = f"{base}.{int(revision) + 1}"
-            changes.append(f"{package} {version} -> {new_version} (ProGPU.Text {latest_progpu})")
+            changes.append(f"{package} {version} -> {new_version} (OpenAvalon.Runtime {latest_progpu})")
         else:
             continue
         path.write_text(write_property(text, "Version", new_version))
@@ -174,9 +174,9 @@ def notes(project: str) -> int:
     text = Path(project).read_text()
     repository = read_property(text, "UpstreamRepository")
     upstream = read_property(text, "UpstreamVersion")
-    progpu = read_property(PROPS.read_text(), "ProGpuTextVersion")
+    progpu = read_property(PROPS.read_text(), "OpenAvalonRuntimeVersion")
     print(f"- Fonts: [{repository} v{upstream}](https://github.com/{repository}/releases/tag/v{upstream})")
-    print(f"- ProGPU.Text: {progpu}")
+    print(f"- OpenAvalon.Runtime: {progpu}")
     print(f"- Archive SHA-256: `{read_property(text, 'UpstreamSha256')}`")
     return 0
 

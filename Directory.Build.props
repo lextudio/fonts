@@ -1,18 +1,18 @@
 <Project>
   <!--
     Each package carries the font files (copied to data/fonts/<Family> by its buildTransitive targets) and a
-    small accessor assembly that loads them as ProGPU TtfFont faces.
+    small accessor assembly that loads them as TtfFont faces (ProGPU.Text, shipped in OpenAvalon.Runtime).
   -->
   <PropertyGroup>
-    <!-- Latest ProGPU.Text on the lextudio GitHub Packages feed; rewritten by eng/update-upstream.py. -->
-    <ProGpuTextVersion>0.1.0-preview.70.177.1</ProGpuTextVersion>
+    <!-- Latest OpenAvalon.Runtime on the lextudio GitHub Packages feed; rewritten by eng/update-upstream.py. -->
+    <OpenAvalonRuntimeVersion>12.0.0-preview.184</OpenAvalonRuntimeVersion>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IsTrimmable>true</IsTrimmable>
     <IsAotCompatible>true</IsAotCompatible>
-    <!-- NU5104: these stable packages depend on the ProGPU.Text preview, the only kind ProGPU publishes. -->
+    <!-- NU5104: these stable packages depend on the OpenAvalon.Runtime preview, the only kind OpenAvalon publishes. -->
     <NoWarn>$(NoWarn);NU5104</NoWarn>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <Authors>LeXtudio</Authors>
@@ -20,7 +20,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageProjectUrl>https://github.com/lextudio/fonts</PackageProjectUrl>
     <RepositoryUrl>https://github.com/lextudio/fonts</RepositoryUrl>
-    <PackageTags>font;monospace;librewpf;progpu</PackageTags>
+    <PackageTags>font;monospace;openavalon;progpu</PackageTags>
     <RootNamespace>LeXtudio.Fonts</RootNamespace>
     <PackageOutputPath>$(MSBuildThisFileDirectory)artifacts/packages</PackageOutputPath>
     <!-- Family directory name under data/fonts in the consumer's output. -->
@@ -29,7 +29,7 @@
     <FontDownloadDirectory>$(MSBuildThisFileDirectory)artifacts/downloads/</FontDownloadDirectory>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="ProGPU.Text" Version="$(ProGpuTextVersion)" />
+    <PackageReference Include="OpenAvalon.Runtime" Version="$(OpenAvalonRuntimeVersion)" />
     <Compile Include="*.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)src/Shared/*.cs" Link="Shared/%(Filename)%(Extension)" />
   </ItemGroup>
