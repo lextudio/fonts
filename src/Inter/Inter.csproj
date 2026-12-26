@@ -5,7 +5,7 @@
     <UpstreamVersion>4.1</UpstreamVersion>
     <UpstreamSha256>9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e</UpstreamSha256>
     <UpstreamAsset>Inter-{version}.zip</UpstreamAsset>
-    <Version>4.1.4</Version>
+    <Version>4.1.5</Version>
     <PackageId>LeXtudio.Fonts.Inter</PackageId>
     <AssemblyName>$(PackageId)</AssemblyName>
     <Description>Inter $(UpstreamVersion) (Regular, Bold, Italic, BoldItalic), a user interface font, copied to data/fonts/Inter for OpenAvalon ApplicationFonts.</Description>
