@@ -1,11 +1,11 @@
 <Project>
   <!--
     Each package carries the font files (copied to data/fonts/<Family> by its buildTransitive targets) and a
-    small accessor assembly that loads them as TtfFont faces (ProGPU.Text, shipped in OpenAvalon.Runtime).
+    small accessor assembly that loads them as TtfFont faces (namespace ProGPU.Text of OpenAvalon.Runtime).
   -->
   <PropertyGroup>
     <!-- Latest OpenAvalon.Runtime on the lextudio GitHub Packages feed; rewritten by eng/update-upstream.py. -->
-    <OpenAvalonRuntimeVersion>12.0.0-preview.233</OpenAvalonRuntimeVersion>
+    <OpenAvalonRuntimeVersion>12.0.0-preview.238</OpenAvalonRuntimeVersion>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -23,7 +23,7 @@
     <Copyright>Fonts: copyright their authors, see the license files in the package. Packaging: Copyright (c) 2026 LeXtudio Inc.</Copyright>
     <PackageProjectUrl>https://github.com/lextudio/fonts</PackageProjectUrl>
     <RepositoryUrl>https://github.com/lextudio/fonts</RepositoryUrl>
-    <PackageTags>font;monospace;openavalon;progpu</PackageTags>
+    <PackageTags>font;monospace;openavalon</PackageTags>
     <RootNamespace>LeXtudio.Fonts</RootNamespace>
     <PackageOutputPath>$(MSBuildThisFileDirectory)artifacts/packages</PackageOutputPath>
     <!-- Family directory name under data/fonts in the consumer's output. -->

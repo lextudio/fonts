@@ -132,13 +132,13 @@ def update() -> int:
     changes: list[str] = []
 
     props = PROPS.read_text()
-    pinned_progpu = read_property(props, "OpenAvalonRuntimeVersion")
+    pinned_runtime = read_property(props, "OpenAvalonRuntimeVersion")
     versions = get_json(FEED_INDEX, nuget=True)["versions"]
-    latest_progpu = max(versions, key=nuget_key)
-    progpu_changed = nuget_key(latest_progpu) > nuget_key(pinned_progpu)
-    if progpu_changed:
-        PROPS.write_text(write_property(props, "OpenAvalonRuntimeVersion", latest_progpu))
-        changes.append(f"OpenAvalon.Runtime {pinned_progpu} -> {latest_progpu}")
+    latest_runtime = max(versions, key=nuget_key)
+    runtime_changed = nuget_key(latest_runtime) > nuget_key(pinned_runtime)
+    if runtime_changed:
+        PROPS.write_text(write_property(props, "OpenAvalonRuntimeVersion", latest_runtime))
+        changes.append(f"OpenAvalon.Runtime {pinned_runtime} -> {latest_runtime}")
 
     for path in projects():
         text = path.read_text()
@@ -154,10 +154,10 @@ def update() -> int:
             text = write_property(text, "UpstreamSha256", asset_sha256(release, asset))
             new_version = package_base(upstream) + ".0"
             changes.append(f"{package} {version} -> {new_version} (upstream {pinned} -> {upstream})")
-        elif progpu_changed:
+        elif runtime_changed:
             base, _, revision = version.rpartition(".")
             new_version = f"{base}.{int(revision) + 1}"
-            changes.append(f"{package} {version} -> {new_version} (OpenAvalon.Runtime {latest_progpu})")
+            changes.append(f"{package} {version} -> {new_version} (OpenAvalon.Runtime {latest_runtime})")
         else:
             continue
         path.write_text(write_property(text, "Version", new_version))
@@ -174,9 +174,9 @@ def notes(project: str) -> int:
     text = Path(project).read_text()
     repository = read_property(text, "UpstreamRepository")
     upstream = read_property(text, "UpstreamVersion")
-    progpu = read_property(PROPS.read_text(), "OpenAvalonRuntimeVersion")
+    runtime = read_property(PROPS.read_text(), "OpenAvalonRuntimeVersion")
     print(f"- Fonts: [{repository} v{upstream}](https://github.com/{repository}/releases/tag/v{upstream})")
-    print(f"- OpenAvalon.Runtime: {progpu}")
+    print(f"- OpenAvalon.Runtime: {runtime}")
     print(f"- Archive SHA-256: `{read_property(text, 'UpstreamSha256')}`")
     return 0
 

@@ -1,14 +1,15 @@
 # LeXtudio font packages
 
 NuGet packages that put unmodified font files next to an application, under `data/fonts/<Family>/` in the
-build and publish output, plus a small accessor assembly that loads them as ProGPU `TtfFont` faces (`ProGPU.Text`, shipped in `OpenAvalon.Runtime`). Any
-font stack that reads a directory can use the files directly (for OpenAvalon WPF,
-`ApplicationFonts.AddDirectory("data/fonts")`); ProGPU code can use the accessors.
+build and publish output, plus a small accessor assembly that loads them as OpenAvalon `TtfFont` faces (namespace
+`ProGPU.Text`, in the package `OpenAvalon.Runtime`). Any font stack that reads a directory can use the files directly
+(for OpenAvalon WPF, `ApplicationFonts.AddDirectory("data/fonts")`); code that draws with OpenAvalon's own text classes
+can use the accessors.
 
 | Package | Family | Upstream version | Files |
 |---|---|---|---|
-| `LeXtudio.Fonts.OpenMono` | `OpenMono` | 1.001 | Regular, Bold, Italic, BoldItalic (Normal width) |
-| `LeXtudio.Fonts.OpenMonoNerd` | `OpenMono Nerd` | 1.001 | Regular, Bold, Italic, BoldItalic |
+| `LeXtudio.Fonts.OpenMono` | `OpenMono` | 1.002 | Regular, Bold, Italic, BoldItalic (Normal width) |
+| `LeXtudio.Fonts.OpenMonoNerd` | `OpenMono Nerd` | 1.002 | Regular, Bold, Italic, BoldItalic |
 | `LeXtudio.Fonts.MapleMonoCN` | `Maple Mono CN` | 7.9 | Regular, Bold, Italic, BoldItalic |
 | `LeXtudio.Fonts.Inter` | `Inter` | 4.1 | Regular, Bold, Italic, BoldItalic (static faces) |
 
@@ -18,11 +19,12 @@ The packages and their OpenAvalon.Runtime dependency are on the lextudio GitHub 
 (`https://nuget.pkg.github.com/lextudio/index.json`).
 
 ```xml
-<PackageReference Include="LeXtudio.Fonts.OpenMono" Version="1.2.6" />
+<PackageReference Include="LeXtudio.Fonts.OpenMono" Version="1.2.15" />
 ```
 
 ```csharp
 using LeXtudio.Fonts;
+using ProGPU.Text;                                         // TtfFont, from OpenAvalon.Runtime
 
 OpenMonoFontFamily.RegisterFonts();                        // "OpenMono", four faces, read on first use
 MapleMonoCNFontFamily.RegisterFonts(isFallback: true);     // CJK fallback behind it
@@ -49,8 +51,8 @@ rejects it if the hash differs, and stages only the listed files, byte for byte,
 All fonts are licensed under the SIL Open Font License 1.1. Every licence file ships beside the fonts
 in the package and in the output, and must be kept with them.
 
-- OpenMono / OpenMono Nerd: `OpenMono-1.001.zip` and `OpenMonoNerd-1.001.zip` from
-  <https://github.com/anomalyco/openmono/releases/tag/v1.001>. Only the Normal width and the four
+- OpenMono / OpenMono Nerd: `OpenMono-1.002.zip` and `OpenMonoNerd-1.002.zip` from
+  <https://github.com/anomalyco/openmono/releases/tag/v1.002>. Only the Normal width and the four
   upright/italic faces are taken. `OpenMonoNerd/licenses/` carries the 16 icon-set licences required by
   the Nerd Fonts patches.
 - Maple Mono CN: the unhinted, non-Nerd `MapleMono-CN-unhinted.zip` from
@@ -69,7 +71,7 @@ The daily workflow moves these pins (see Publishing). By hand: run
 
 ## Versioning
 
-Package version = upstream version (at least two parts) + a packaging revision: OpenMono 1.001 → 1.1.x,
+Package version = upstream version (at least two parts) + a packaging revision: OpenMono 1.002 → 1.2.x,
 Maple 7.9 → 7.9.x, Inter 4.1 → 4.1.x. A new upstream release resets the revision to 0; a new OpenAvalon.Runtime alone increments it.
 Each package is versioned on its own.
 
