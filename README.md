@@ -15,8 +15,8 @@ can use the accessors.
 
 ## Using them
 
-The packages and their OpenAvalon.Runtime dependency are on the lextudio GitHub Packages feed
-(`https://nuget.pkg.github.com/lextudio/index.json`).
+The packages are on nuget.org. Newer ones, built against the newest OpenAvalon.Runtime, come first to the lextudio
+GitHub Packages feed (`https://nuget.pkg.github.com/lextudio/index.json`).
 
 ```xml
 <PackageReference Include="LeXtudio.Fonts.OpenMono" Version="1.2.15" />
@@ -92,6 +92,9 @@ The workflow's `GITHUB_TOKEN` must be able to read the OpenAvalon package it res
 OpenAvalon.Runtime on
 <https://github.com/orgs/lextudio/packages>: Package settings → Manage Actions access → add
 `lextudio/fonts` (Read).
+
+nuget.org gets the versions chosen for it, by hand from Windows with the signing certificate, after the OpenAvalon.Runtime
+they depend on: `pwsh ./dist.publish2nugetdotorg.ps1 -Push` signs and pushes the packages of the current pins.
 
 Locally, pass the feed credential in the environment:
 `export NuGetPackageSourceCredentials_lextudio="Username=gh;Password=$(gh auth token)"`.
