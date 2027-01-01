@@ -147,7 +147,9 @@ def update() -> int:
         pinned = read_property(text, "UpstreamVersion")
         version = read_property(text, "Version")
 
-        upstream, release = latest_stable(repository)
+        # A package with UpstreamHold stays on its upstream version and only follows OpenAvalon.Runtime.
+        hold = "<UpstreamHold>true</UpstreamHold>" in text
+        upstream, release = (pinned, None) if hold else latest_stable(repository)
         if numeric(upstream) > numeric(pinned):
             asset = read_property(text, "UpstreamAsset").replace("{version}", upstream)
             text = write_property(text, "UpstreamVersion", upstream)

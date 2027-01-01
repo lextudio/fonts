@@ -3,6 +3,9 @@
   <PropertyGroup>
     <UpstreamRepository>subframe7536/maple-font</UpstreamRepository>
     <UpstreamVersion>7.9</UpstreamVersion>
+    <!-- Maple Mono 8.0 has Chinese only in the Nerd Font packages (MapleMono-NF-CN).
+         Moving to them can change the font fallback of the consumers, so it is a decision, not an update. -->
+    <UpstreamHold>true</UpstreamHold>
     <UpstreamSha256>d41cb72721e99cfe4fbd1a7b0f182a013457de46aa612018f924dd024699d3b9</UpstreamSha256>
     <UpstreamAsset>MapleMono-CN-unhinted.zip</UpstreamAsset>
     <Version>7.9.23</Version>
