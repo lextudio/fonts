@@ -8,7 +8,7 @@
     <UpstreamHold>true</UpstreamHold>
     <UpstreamSha256>d41cb72721e99cfe4fbd1a7b0f182a013457de46aa612018f924dd024699d3b9</UpstreamSha256>
     <UpstreamAsset>MapleMono-CN-unhinted.zip</UpstreamAsset>
-    <Version>7.9.25</Version>
+    <Version>7.9.26</Version>
     <PackageId>LeXtudio.Fonts.MapleMonoCN</PackageId>
     <AssemblyName>$(PackageId)</AssemblyName>
     <Description>Maple Mono CN $(UpstreamVersion) (unhinted, non-Nerd; Regular, Bold, Italic, BoldItalic), the CJK fallback for OpenMono, copied to data/fonts/MapleMonoCN.</Description>
